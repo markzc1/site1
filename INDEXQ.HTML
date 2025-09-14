@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Studio Marques</title>
+
+  <!-- Fonte personalizada -->
+  <link href="https://fonts.googleapis.com/css2?family=Brownsugar&display=swap" rel="stylesheet" />
+
+  <style>
+    body, h1, h2, h3, p, ul {
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      background-color: #000;
+      color: #fff;
+      font-family: 'Brownsugar', serif;
+      scroll-behavior: smooth;
+    }
+
+    /* Tela inicial com menu */
+    #tela-inicial {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 25px;
+      text-align: center;
+    }
+    #tela-inicial h1 {
+      font-size: 3em;
+      margin-bottom: 20px;
+    }
+    #tela-inicial button {
+      padding: 15px 40px;
+      font-size: 1.3em;
+      background: #413c2b;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+      width: 250px;
+    }
+    #tela-inicial button:hover {
+      background: #6c6b53;
+    }
+
+    /* Esconde seções e só mostra a ativa */
+    section {
+      display: none;
+      padding: 60px 20px;
+      max-width: 1000px;
+      margin: auto;
+    }
+    section.ativo {
+      display: block;
+    }
+
+    /* Botão voltar */
+    .btn-voltar {
+      display: inline-block;
+      margin-bottom: 20px;
+      padding: 10px 20px;
+      background: #413c2b;
+      border: none;
+      color: white;
+      font-weight: bold;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    .btn-voltar:hover {
+      background: #6c6b53;
+    }
+
+    /* O resto do seu CSS já existente */
+    .logo {
+      width: 160px;
+      border-radius: 50%;
+      animation: fadeIn 1s ease-in;
+      margin-bottom: 20px;
+    }
+    .textos-header h1 {
+      font-size: 2.8em;
+      margin: 10px 0 5px;
+    }
+    .textos-header p {
+      color: #ccc;
+      font-size: 1.2em;
+    }
+
+    h2 {
+      font-size: 2.2em;
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+    label {
+      color: #ccc;
+    }
+    input, select, textarea, button {
+      background-color: #111;
+      border: 1px solid #444;
+      border-radius: 6px;
+      padding: 12px;
+      font-size: 1em;
+      color: #fff;
+    }
+    button[type="submit"] {
+      background: #fff;
+      color: #000;
+      font-weight: bold;
+      transition: 0.3s;
+      cursor: pointer;
+    }
+    button[type="submit"]:hover {
+      background: #413c2b;
+      color: #fff;
+    }
+
+    .servicos-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+    }
+    .servico-card {
+      background: #111;
+      border: 1px solid #413c2b;
+      border-radius: 10px;
+      padding: 20px;
+      width: 260px;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .servico-card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 15px #413c2b;
+    }
+    .servico-card h3 {
+      text-align: center;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+    .servico-card p {
+      color: #ccc;
+      font-size: 0.95em;
+      text-align: center;
+    }
+
+    /* NOSSA HISTÓRIA */
+    .history-box {
+      background-color: #111;
+      border: 2px solid #413c2b;
+      border-radius: 8px;
+      padding: 20px;
+      max-width: 800px;
+      margin: 40px auto;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+    .history-box:hover {
+      background-color: #2a2a2a;
+    }
+    .history-box h2 {
+      margin: 0;
+      color: #cccac1;
+      text-align: center;
+    }
+    .history-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.5s ease;
+      color: #ccc;
+      margin-top: 15px;
+      line-height: 1.6;
+    }
+    .history-box.active .history-content {
+      max-height: 500px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      background: #111;
+      color: #777;
+      font-size: 0.9em;
+      margin-top: 50px;
+    }
+    footer a {
+      color: #413c2b;
+      font-weight: bold;
+      text-decoration: none;
+    }
+    footer a:hover {
+      color: #fff;
+    }
+    .instagram-icon {
+      width: 20px;
+      height: 20px;
+      fill: #413c2b;
+      transition: fill 0.3s;
+    }
+    footer a:hover .instagram-icon {
+      fill: #fff;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 600px) {
+      .servicos-grid {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+    
+    @font-face {
+  font-family: 'Dear Script';
+  src: url('dear-script.woff2') format('woff2'),
+       url('dear-script.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+}
+
+.dear-script {
+  font-family: 'Dear Script', cursive;
+  font-size: 3em !important;/* ajuste se quiser maior ou menor */
+}
+
+  </style>
+</head>
+<body>
+
+  <!-- TELA INICIAL MENU -->
+  <div id="tela-inicial">
+    <img src="logo.jpeg" alt="Logo Studio Marques" class="logo" />
+    <h1 class="dear-script">Studio Marques</h1>
+    <button data-target="inicio">Início</button>
+    <button data-target="agendamento">Agendamento</button>
+    <button data-target="servicos">Serviços</button>
+    <button data-target="localizacao">Localização</button>
+    <button data-target="historia">História</button>
+  </div>
+
+  <!-- INÍCIO (header) -->
+  <section id="inicio" class="ativo">
+  <img src="logo.jpeg" alt="Logo Studio Marques" class="logo" />
+  <div class="textos-header" style="text-align:center;">
+    <h1 class="dear-script">Studio Marques</h1>
+
+    <p>Um espaço criado e pensado para o bem estar de nossas princesas!</p>
+  </div>
+  <button class="btn-voltar">Voltar</button>
+</section>
+
+  <!-- AGENDAMENTO -->
+  <section id="agendamento">
+    <button class="btn-voltar">Voltar</button>
+    <h2>Agende Seu Horário</h2>
+    <form method="POST">
+      <label for="nome">Nome</label>
+      <input type="text" id="nome" name="nome" required>
+
+      <label for="telefone">Número de Telefone</label>
+      <input type="tel" id="telefone" name="telefone" placeholder="(00) 00000-0000" required>
+
+      <label for="profissional">Profissional Desejado</label>
+      <select id="profissional" name="profissional" required>
+        <option value="" disabled selected>Selecione uma profissional</option>
+        <option value="anne">Anne Katleen (Unhas)</option>
+        <option value="silesia">Silesia (Cabelo)</option>
+      </select>
+
+      <label for="servico">Serviço Solicitado</label>
+      <select id="servico" name="servico" required>
+        <option value="" disabled selected>Selecione um serviço</option>
+      </select>
+
+      <label for="data">Data do Agendamento</label>
+      <input type="date" id="data" name="data" required>
+
+      <label for="hora">Horário do Agendamento</label>
+      <input type="time" id="hora" name="hora" required>
+
+      <label for="mensagem">Mensagem (opcional)</label>
+      <textarea id="mensagem" name="mensagem" rows="4" placeholder="Ex: quero fazer corte + escova."></textarea>
+
+      <button type="submit">Enviar</button>
+    </form>
+  </section>
+
+  <!-- SERVIÇOS -->
+  <section id="servicos">
+    <button class="btn-voltar">Voltar</button>
+    <h2>Serviços</h2>
+    <div class="servicos-grid">
+      <div class="servico-card"><h3>Depilação a Cera</h3><p>Cera morna com mel e camomila, suave e descartável. Menos dor, mais cuidado.</p></div>
+      <div class="servico-card"><h3>Sobrancelhas</h3><p>Design com cera, linha, pinça ou henna. Kits individuais. Sem agendamento.</p></div>
+      <div class="servico-card"><h3>Depilação a Laser</h3><p>Equipamentos modernos com resultados visíveis desde as primeiras sessões.</p></div>
+      <div class="servico-card"><h3>Estética e Massagens</h3><p>Tratamentos com o Método 4P. Redução de medidas e celulite.</p></div>
+      <div class="servico-card"><h3>Cosméticos</h3><p>Produtos exclusivos para cuidados diários. Ideal para revenda ou uso pessoal.</p></div>
+      <div class="servico-card"><h3>Cortesia</h3><p>Ganhe R$30 (sobrancelhas) ou R$80 (laser) na sua primeira visita.</p></div>
+    </div>
+  </section>
+
+  <!-- NOSSA HISTÓRIA -->
+  <section id="historia">
+    <button class="btn-voltar">Voltar</button>
+    <div class="history-box" onclick="this.classList.toggle('active')">
+      <h2>Nossa História</h2>
+      <div class="history-content">
+        <p>
+          O Studio Marques nasceu da paixão pela beleza, pelo cuidado com o outro e pelo desejo de oferecer uma experiência única em um ambiente acolhedor e sofisticado.
+        </p>
+        <p>
+          Desde a nossa fundação, buscamos não apenas realçar a beleza exterior, mas também proporcionar momentos de bem-estar e autoestima para cada cliente que passa por aqui.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCALIZAÇÃO -->
+  <section id="localizacao">
+    <button class="btn-voltar">Voltar</button>
+    <h2>Estamos Aqui!</h2>
+    <p style="text-align:center; color:#ccc;">
+      Rua São Sebastião - Bairro Nossa Senhora do Perpétuo Socorro, Trindade-GO
+    </p>
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3822.3350138796613!2d-49.49797462403445!3d-16.660110784108312!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x935e671a6d302c7d%3A0x5f195e28f730938f!2sAnne%20Marques%20Unhas!5e0!3m2!1spt-BR!2sbr!4v1757806003364!5m2!1spt-BR!2sbr"
+      style="width: 100%; height: 400px; border: 0; border-radius: 8px;"
+      allowfullscreen=""
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+    ></iframe>
+  </section>
+
+  <!-- RODAPÉ -->
+  <footer>
+    <p>&copy; 2025 Studio Marques - Todos os direitos reservados</p>
+    <p>
+      Siga-nos no Instagram:
+      <a href="https://www.instagram.com/studiosamarques/" target="_blank" rel="noopener noreferrer">
+        <svg class="instagram-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+          <path d="M7.75 2A5.75 5.75 0 002 7.75v8.5A5.75 5.75 0 007.75 22h8.5A5.75 5.75 0 0022 16.25v-8.5A5.75 5.75 0 0016.25 2h-8.5zM12 7a5 5 0 110 10 5 5 0 010-10zm0 2a3 3 0 100 6 3 3 0 000-6zm4.5-3a1.25 1.25 0 110 2.5 1.25 1.25 0 010-2.5z"/>
+        </svg>
+        @studiosamarques
+      </a>
+    </p>
+  </footer>
+
+  <script>
+    // Controle de navegação
+    const telaInicial = document.getElementById('tela-inicial');
+    const botoesMenu = telaInicial.querySelectorAll('button');
+    const sessoes = document.querySelectorAll('section');
+    const botoesVoltar = document.querySelectorAll('.btn-voltar');
+
+    botoesMenu.forEach(botao => {
+      botao.addEventListener('click', () => {
+        const alvo = botao.getAttribute('data-target');
+
+        // Esconde tela inicial e todas as seções
+        telaInicial.style.display = 'none';
+        sessoes.forEach(sec => sec.classList.remove('ativo'));
+
+        // Mostra a seção clicada
+        const secaoMostrar = document.getElementById(alvo);
+        if (secaoMostrar) {
+          secaoMostrar.classList.add('ativo');
+          // Scroll topo da página
+          window.scrollTo(0,0);
+        }
+      });
+    });
+
+    // Botão voltar para tela inicial
+    botoesVoltar.forEach(botao => {
+      botao.addEventListener('click', () => {
+        sessoes.forEach(sec => sec.classList.remove('ativo'));
+        telaInicial.style.display = 'flex';
+        window.scrollTo(0,0);
+      });
+    });
+
+    // Serviços oferecidos por cada profissional (mantido igual)
+    const servicosPorProfissional = {
+      anne: [
+        "Manicure/Pedicure",
+        "Maquiagem",
+        "Design de Unhas",
+        "Alongamento de Unhas"
+      ],
+      silesia: [
+        "Corte de Cabelo",
+        "Escova",
+        "Coloração",
+        "Tratamento Capilar"
+      ]
+    };
+
+    function atualizarServicos() {
+      const profissionalSelect = document.getElementById("profissional");
+      const servicoSelect = document.getElementById("servico");
+      const profissionalSelecionada = profissionalSelect.value;
+
+      // Limpa as opções atuais
+      servicoSelect.innerHTML = '<option value="" disabled selected>Selecione um serviço</option>';
+
+      // Adiciona serviços conforme profissional selecionada
+      if (profissionalSelecionada && servicosPorProfissional[profissionalSelecionada]) {
+        servicosPorProfissional[profissionalSelecionada].forEach(servico => {
+          const option = document.createElement("option");
+          option.value = servico;
+          option.textContent = servico;
+          servicoSelect.appendChild(option);
+        });
+      }
+    }
+
+    document.getElementById("profissional").addEventListener("change", atualizarServicos);
+  </script>
+
+</body>
+</html>
